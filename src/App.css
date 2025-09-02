@@ -1,38 +1,193 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body, .cafe {
+  background: linear-gradient(135deg, #ffe0f7 0%, #fffde1 100%);
   min-height: 100vh;
+  font-family: 'Comic Sans MS', 'Baloo 2', 'Quicksand', cursive, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.Navbar {
+  background: #ffd6e0;
+  padding: 1.5rem 0;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 4px 16px #ffd6e0aa;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.Navbar h1 {
+  color: #ff69b4;
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 #fffde1, 4px 4px 0 #ffe0f7;
+  font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+}
+
+.form, .sad-message, .date-started {
+  background: #fffde1cc;
+  border-radius: 30px;
+  box-shadow: 0 8px 32px #ffd6e0aa;
+  padding: 2rem 2.5rem;
+  max-width: 400px;
+  margin: 2rem auto;
+  text-align: center;
+  animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  80% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.offer p {
+  font-size: 1.3rem;
+  color: #ffb347;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button.accepted, button.rejected {
+  font-size: 1.2rem;
+  font-family: inherit;
+  border: none;
+  border-radius: 20px;
+  padding: 0.7rem 2.2rem;
+  margin: 0 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px #ffd6e0aa;
+}
+
+button.accepted {
+  background: linear-gradient(90deg, #ffb6b9 0%, #ffe0f7 100%);
+  color: #ff69b4;
+}
+
+button.rejected {
+  background: linear-gradient(90deg, #fffde1 0%, #ffe0f7 100%);
+  color: #ffb347;
+}
+
+button.accepted:hover, button.rejected:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 4px 16px #ffd6e0cc;
+}
+
+.sad-message h2 {
+  color: #ff69b4;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0);}
+  25% { transform: translateX(-8px);}
+  50% { transform: translateX(8px);}
+  75% { transform: translateX(-8px);}
+  100% { transform: translateX(0);}
+}
+
+.date-started h2 {
+  color: #ffb347;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.table-scene {
+  position: relative;
+  margin: 2rem 0 1rem 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.cafe-table {
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-bottom: 0.5rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.cafe-table td {
+  font-size: 2.2rem;
+  padding: 0.7rem 1.2rem;
+  background: #ffe0f7;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px #ffd6e055;
+  border: 2px solid #ffb6b9;
+}
+
+.teddy {
+  font-size: 3.5rem;
+  margin-top: 0.5rem;
+  animation: teddyBounce 1.2s infinite alternate;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes teddyBounce {
+  0% { transform: translateY(0);}
+  100% { transform: translateY(-12px);}
+}
+
+.treat {
+  animation: teddyBounce 1.2s infinite alternate;
+}
+
+.treat-btn, .gift-btn {
+  background: linear-gradient(90deg, #ffe0f7 0%, #fffde1 100%);
+  color: #ff69b4;
+  border: none;
+  border-radius: 20px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.1rem;
+  font-family: inherit;
+  margin: 0.7rem 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #ffd6e0aa;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.treat-btn:hover, .gift-btn:hover {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 4px 16px #ffd6e0cc;
+}
+
+.gift-section {
+  margin-top: 1.2rem;
+  min-height: 40px;
+}
+
+.gift-emoji {
+  font-size: 2.5rem;
+  margin-top: 0.5rem;
+  animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.thanks-msg {
+  color: #ffb347;
+  font-size: 1.2rem;
+  margin-top: 0.3rem;
+  animation: popIn 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.sparkles {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.table-scene p {
+  color: #ff69b4;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
