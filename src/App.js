@@ -64,7 +64,7 @@ function App() {
   return (
     <div className="cafe">
       <div className='Navbar'>
-        <h1>HAPPY BIRTHDAYY</h1>
+        <h1>Virtual Cafe</h1>
       </div>
       {offer === false ? (
         <div className='sad-message'>
